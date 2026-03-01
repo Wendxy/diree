@@ -1,0 +1,13 @@
+<h2>Urgent</h2>
+<p class="meta">Recent classified messages</p>
+<ul>
+  {% set rows = items if items is defined else urgent %}
+  {% for item in rows[:8] %}
+    <li>
+      <strong>[{{ item.urgency_label }}]</strong> {{ item.subject }}
+      <span class="muted">({{ item.sender }})</span>
+    </li>
+  {% else %}
+    <li>No urgent items yet.</li>
+  {% endfor %}
+</ul>

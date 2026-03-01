@@ -1,0 +1,15 @@
+<h2>Workout Journal</h2>
+<p class="meta">Exercise, set, rep, weight</p>
+<ul>
+  {% set rows = entries if entries is defined else workout %}
+  {% for row in rows[:8] %}
+    <li>
+      <strong>{{ row.entry_type }}</strong>
+      {% if row.exercise %}{{ row.exercise }}{% endif %}
+      {% if row.reps is not none %}<span class="muted">reps={{ row.reps }}</span>{% endif %}
+      {% if row.weight_kg is not none %}<span class="muted">kg={{ row.weight_kg }}</span>{% endif %}
+    </li>
+  {% else %}
+    <li>No workout entries yet.</li>
+  {% endfor %}
+</ul>

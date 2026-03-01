@@ -1,0 +1,10 @@
+<h2>Knowledge</h2>
+<p class="meta">Hourly findings (5, no repeats within 24h)</p>
+<ul>
+  {% set info = data if data is defined else knowledge %}
+  {% for finding in info.findings[:5] %}
+    <li>{{ finding.summary_short }}</li>
+  {% else %}
+    <li>No findings yet. Ingest sources to populate this widget.</li>
+  {% endfor %}
+</ul>

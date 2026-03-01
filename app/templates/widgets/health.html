@@ -1,0 +1,13 @@
+<h2>Health Journal</h2>
+<p class="meta">Food, drink, symptom, note</p>
+<ul>
+  {% set rows = entries if entries is defined else health %}
+  {% for row in rows[:8] %}
+    <li>
+      <strong>{{ row.entry_type }}</strong>: {{ row.text }}
+      {% if row.severity is not none %}<span class="muted">(severity {{ row.severity }})</span>{% endif %}
+    </li>
+  {% else %}
+    <li>No health entries yet.</li>
+  {% endfor %}
+</ul>

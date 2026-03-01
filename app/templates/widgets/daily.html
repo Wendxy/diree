@@ -1,0 +1,10 @@
+<h2>Daily Briefing</h2>
+{% set d = data if data is defined else daily %}
+<p class="meta">Generated: {{ d.generated_at or "Not generated yet" }}</p>
+<ul>
+  {% for h in d.highlights[:5] %}
+    <li>{{ h }}</li>
+  {% else %}
+    <li>No highlights yet.</li>
+  {% endfor %}
+</ul>
